@@ -30,7 +30,7 @@ productsRouter.post(
 
 // get product routes
 productsRouter.get('/', listedProductsController)
-productsRouter.get('/search',getMeMiddleware, searchController)
-productsRouter.get('/filter',getMeMiddleware, filterController)
+productsRouter.get('/search', searchController)
+productsRouter.get('/filter', filterController)
 
 export default productsRouter;

@@ -17,7 +17,7 @@ app.use(express.json())
 app.use(cookieParser())
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://zynqfrontend-git-main-jassu6.vercel.app"
+  "ynqfrontend.vercel.app"
 ];
 
 app.use(cors({

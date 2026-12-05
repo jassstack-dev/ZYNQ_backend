@@ -21,15 +21,15 @@ productsRouter.post(
   getMeMiddleware,
   sellerMiddleware,
   upload.array("images"),
-  productValidation,
   convertStringtoObject,
+  productValidation,
   createProductsController,
 );
 
 
 
 // get product routes
-productsRouter.get('/',getMeMiddleware, listedProductsController)
+productsRouter.get('/', listedProductsController)
 productsRouter.get('/search',getMeMiddleware, searchController)
 productsRouter.get('/filter',getMeMiddleware, filterController)
 

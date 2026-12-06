@@ -117,10 +117,20 @@ export const filterController = async (req, res) => {
   
 
   if(search){
-    match.title ={
-      $regex : search,
+    match.$or = [
+  {
+    title: {
+      $regex: search,
       $options: 'i'
     }
+  },
+  {
+    category: {
+      $regex: search,
+      $options: 'i'
+    }
+  }
+];
   }
 
    if(category){

@@ -23,12 +23,12 @@ const productSchema = new mongoose.Schema({
   },
 },
 
- images: {
+images: {
   type: [String],
   required: true,
   validate: {
-    validator: (value) => value.length >= 1 && value.length <= 5,
-    message: "Images must contain between 1 and 5 URLs",
+    validator: (value) => value.length >= 1,
+    message: "At least 1 image is required",
   },
 },
 category: {
@@ -36,20 +36,38 @@ category: {
   required: true,
   lowercase: true,
   trim: true,
-  enum: [
-    "electronics",
-    "fashion",
-    "home",
-    "sports",
-    "beauty",
-    "books"
-  ]
+ enum: [
+  "beauty",
+  "fragrances",
+  "furniture",
+  "groceries",
+  "home-decoration",
+  "kitchen-accessories",
+  "laptops",
+  "mens-shirts",
+  "mens-shoes",
+  "mens-watches",
+  "mobile-accessories",
+  "motorcycle",
+  "skin-care",
+  "smartphones",
+  "sports-accessories",
+  "sunglasses",
+  "tablets",
+  "tops",
+  "vehicle",
+  "womens-bags",
+  "womens-dresses",
+  "womens-jewellery",
+  "womens-shoes",
+  "womens-watches"
+]
 },
 variants: [
   {
     size: {
       type: String,
-      enum: ["S", "M", "L", "XL", "XXL"],
+      enum: ["S", "M", "L", "XL", "XXL", "Free"],
       required: true,
     },
     stock: {

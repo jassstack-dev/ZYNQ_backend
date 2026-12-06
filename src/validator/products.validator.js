@@ -33,10 +33,9 @@ export const productValidation = [
       return true;
     }),
 
-  // Images
-  body("images")
-    .isArray({ min: 1, max: 5 })
-    .withMessage("Images must contain between 1 and 5 URLs"),
+body("images")
+  .isArray({ min: 1 })
+  .withMessage("Images must contain at least 1 URL"),
 
   body("images.*")
     .isURL()
@@ -48,13 +47,31 @@ export const productValidation = [
     .notEmpty()
     .withMessage("Category is required")
     .isIn([
-      "electronics",
-      "fashion",
-      "home",
-      "sports",
-      "beauty",
-      "books"
-    ])
+  "beauty",
+  "fragrances",
+  "furniture",
+  "groceries",
+  "home-decoration",
+  "kitchen-accessories",
+  "laptops",
+  "mens-shirts",
+  "mens-shoes",
+  "mens-watches",
+  "mobile-accessories",
+  "motorcycle",
+  "skin-care",
+  "smartphones",
+  "sports-accessories",
+  "sunglasses",
+  "tablets",
+  "tops",
+  "vehicle",
+  "womens-bags",
+  "womens-dresses",
+  "womens-jewellery",
+  "womens-shoes",
+  "womens-watches"
+])
     .withMessage("Invalid product category"),
 
   // Variants
@@ -65,7 +82,7 @@ export const productValidation = [
   body("variants.*.size")
     .notEmpty()
     .withMessage("Variant size is required")
-    .isIn(["S", "M", "L", "XL", "XXL"])
+    .isIn(["S", "M", "L", "XL", "XXL", "Free"])
     .withMessage("Invalid variant size"),
 
   body("variants.*.stock")
